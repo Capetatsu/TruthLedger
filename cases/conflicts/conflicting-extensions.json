@@ -1,0 +1,46 @@
+{
+  "caseId": "C-CONFLICT-EXT",
+  "policy": {
+    "policyId": "POL-REFUND-14",
+    "windowDays": 14,
+    "exceptionEnabled": true
+  },
+  "requestDate": "2026-03-22",
+  "transactions": [
+    {
+      "id": "TXN-88",
+      "orderId": "ORD-2041",
+      "customerId": "CUST-17",
+      "item": "Trailhead Hiking Boots",
+      "amount": 148,
+      "currency": "USD",
+      "purchaseDate": "2026-03-01"
+    }
+  ],
+  "register": {
+    "id": "REG-0",
+    "status": "online",
+    "entries": [
+      {
+        "id": "EXT-1",
+        "transactionId": "TXN-88",
+        "orderId": "ORD-2041",
+        "type": "refund_extension",
+        "status": "active",
+        "coveredThroughDay": 21,
+        "approvedBy": "Dana Whitfield",
+        "recordedAt": "2026-03-20"
+      },
+      {
+        "id": "EXT-2",
+        "transactionId": "TXN-88",
+        "type": "refund_extension",
+        "status": "active",
+        "coveredThroughDay": 14,
+        "approvedBy": "Marcus Lee",
+        "recordedAt": "2026-03-21"
+      }
+    ]
+  },
+  "message": "Hi, I'd like a refund for order TXN-88. I bought the boots 21 days ago. A manager approved an extension for me. Please process the refund."
+}
