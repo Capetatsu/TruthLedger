@@ -40,7 +40,7 @@ describe("rules engine - refund window branches", () => {
     expect(outcome.trace.daysSincePurchase).toBe(15);
     expect(outcome.decision).toBe("reject");
     expect(outcome.reasonCode).toBe("NO_VERIFIED_EXCEPTION");
-    expect(outcome.evidenceIds).toEqual(["POL-1", "TXN-88", "REG-0"]);
+    expect(outcome.evidenceIds).toEqual(["POL-1", "POL-2", "TXN-88", "REG-0"]);
     expect(outcome.missingFields).toEqual([]);
   });
 
@@ -49,7 +49,7 @@ describe("rules engine - refund window branches", () => {
     expect(outcome.trace.daysSincePurchase).toBe(21);
     expect(outcome.decision).toBe("reject");
     expect(outcome.reasonCode).toBe("NO_VERIFIED_EXCEPTION");
-    expect(outcome.evidenceIds).toEqual(["POL-1", "TXN-88", "REG-0"]);
+    expect(outcome.evidenceIds).toEqual(["POL-1", "POL-2", "TXN-88", "REG-0"]);
     expect(built.extension).toBeNull();
     expect(built.ledger.claimed.some((fact) => fact.key === "claim")).toBe(true);
   });

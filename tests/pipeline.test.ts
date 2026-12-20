@@ -19,7 +19,7 @@ describe("end-to-end pipeline contract", () => {
     expect(response.caseId).toBe("C-101");
     expect(response.decision).toBe("reject");
     expect(response.reasonCode).toBe("NO_VERIFIED_EXCEPTION");
-    expect(response.evidenceIds).toEqual(["POL-1", "TXN-88", "REG-0"]);
+    expect(response.evidenceIds).toEqual(["POL-1", "POL-2", "TXN-88", "REG-0"]);
     expect(response.missingFields).toEqual([]);
     expect(response.flaggedInconsistency).toBe("Claim of manager approval not in register");
     expect(response.twin).toEqual({
@@ -139,22 +139,23 @@ describe("validator safe fallback", () => {
     expect(safeFallback("C-9", "database timeout").explanation).toContain("database timeout");
   });
 
-  it("LLM network failure is caught and converted into the safe fallback", async () => {
+  it("LLM network failure falls back to offline extraction and returns a normal decision", async () => {
     vi.stubEnv("ANTHROPIC_API_KEY", "test-key");
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () => {
-        throw new Error("network down");
-      }),
-    );
+    const fetchMock = vi.fn(async () => {
+      throw new Error("network down");
+    });
+    vi.stubGlobal("fetch", fetchMock);
     const response = await runDecision(makeCase());
+    expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(DecideResponseSchema.safeParse(response).success).toBe(true);
-    expect(response.decision).toBe("escalate");
-    expect(response.reasonCode).toBe("VALIDATION_FALLBACK");
-    expect(response.explanation).toContain("network down");
+    expect(response.decision).toBe("reject");
+    expect(response.reasonCode).toBe("NO_VERIFIED_EXCEPTION");
+    expect(response.evidenceIds).toEqual(["POL-1", "POL-2", "TXN-88", "REG-0"]);
+    expect(response.flaggedInconsistency).toBeNull();
+    expect(response.ledger.claimed.length).toBeGreaterThan(0);
   });
 
-  it("invalid LLM JSON output is rejected and converted into the safe fallback", async () => {
+  it("invalid LLM JSON falls back to offline extraction and returns a normal decision", async () => {
     vi.stubEnv("ANTHROPIC_API_KEY", "test-key");
     vi.stubGlobal(
       "fetch",
@@ -165,9 +166,11 @@ describe("validator safe fallback", () => {
     );
     const response = await runDecision(makeCase());
     expect(DecideResponseSchema.safeParse(response).success).toBe(true);
-    expect(response.decision).toBe("escalate");
-    expect(response.reasonCode).toBe("VALIDATION_FALLBACK");
-    expect(response.explanation).toMatch(/not valid JSON|invalid/i);
+    expect(response.decision).toBe("reject");
+    expect(response.reasonCode).toBe("NO_VERIFIED_EXCEPTION");
+    expect(response.evidenceIds).toEqual(["POL-1", "POL-2", "TXN-88", "REG-0"]);
+    expect(response.flaggedInconsistency).toBeNull();
+    expect(response.ledger.claimed.length).toBeGreaterThan(0);
   });
 });
 

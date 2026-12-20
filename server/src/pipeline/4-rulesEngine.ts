@@ -245,7 +245,7 @@ export function runRulesEngine(ledger: Ledger): RulesOutcome {
     return makeOutcome(
       "reject",
       REASON_CODES.NO_VERIFIED_EXCEPTION,
-      ["POL-1", facts.transaction.id, regId],
+      ["POL-1", "POL-2", facts.transaction.id, regId],
       [],
       trace,
     );

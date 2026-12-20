@@ -48,29 +48,34 @@ export async function extractClaims(message: string): Promise<ClaimExtractionRes
     return { claims: heuristicExtractClaims(message), extractor: "offline-heuristic" };
   }
 
-  const raw = await callClaudeJSON({
-    system: CLAIM_EXTRACTION_SYSTEM_PROMPT,
-    user: buildClaimExtractionPrompt(message),
-    maxTokens: 1024,
-  });
+  try {
+    const raw = await callClaudeJSON({
+      system: CLAIM_EXTRACTION_SYSTEM_PROMPT,
+      user: buildClaimExtractionPrompt(message),
+      maxTokens: 1024,
+    });
 
-  const parsed = RawClaimExtractionSchema.safeParse(raw);
-  if (!parsed.success) {
-    throw new Error(`Claim extraction returned invalid JSON: ${parsed.error.issues[0]?.message ?? "unknown"}`);
+    const parsed = RawClaimExtractionSchema.safeParse(raw);
+    if (!parsed.success) {
+      throw new Error(`Claim extraction returned invalid JSON: ${parsed.error.issues[0]?.message ?? "unknown"}`);
+    }
+
+    const claims = withIds(
+      parsed.data.claims.map((claim) => ({
+        type: claim.type,
+        text: claim.quote.trim(),
+        transactionId: cleanOptional(claim.transactionId) ?? null,
+        approvedBy: cleanOptional(claim.approvedBy) ?? null,
+        claimedDay: claim.claimedDay ?? null,
+        claimedCoveredThroughDay: claim.claimedCoveredThroughDay ?? null,
+      })),
+    );
+
+    return { claims, extractor: "claude" };
+  } catch {
+    // LLM call or JSON validation failed: fall back to offline extraction.
+    return { claims: heuristicExtractClaims(message), extractor: "offline-heuristic" };
   }
-
-  const claims = withIds(
-    parsed.data.claims.map((claim) => ({
-      type: claim.type,
-      text: claim.quote.trim(),
-      transactionId: cleanOptional(claim.transactionId) ?? null,
-      approvedBy: cleanOptional(claim.approvedBy) ?? null,
-      claimedDay: claim.claimedDay ?? null,
-      claimedCoveredThroughDay: claim.claimedCoveredThroughDay ?? null,
-    })),
-  );
-
-  return { claims, extractor: "claude" };
 }
 
 /* -------------------------------------------------------------------------- */

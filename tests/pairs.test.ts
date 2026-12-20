@@ -25,7 +25,7 @@ describe("paired cases - same wording, different verified facts", () => {
     expect(DecideResponseSchema.safeParse(response).success).toBe(true);
     expect(response.decision).toBe("reject");
     expect(response.reasonCode).toBe("NO_VERIFIED_EXCEPTION");
-    expect(response.evidenceIds).toEqual(["POL-1", "TXN-88", "REG-0"]);
+    expect(response.evidenceIds).toEqual(["POL-1", "POL-2", "TXN-88", "REG-0"]);
     expect(response.missingFields).toEqual([]);
     expect(response.flaggedInconsistency).toBe("Claim of manager approval not in register");
     expect(response.twin).toEqual({
