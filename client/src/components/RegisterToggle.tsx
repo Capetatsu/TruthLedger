@@ -17,25 +17,23 @@ export default function RegisterToggle({
   onChange,
 }: RegisterToggleProps) {
   return (
-    <div className="rounded-xl border border-white/10 bg-slate-950/50 p-3.5">
+    <div className="rounded-card border border-mist bg-paper p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-medium text-slate-200">Exception register</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[14px] font-medium leading-[1.43] text-ink">Exception register</span>
             <span
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
+              className={`inline-flex items-center gap-1.5 rounded-chip border px-2 py-0.5 text-[11px] font-semibold leading-[1.5] ${
                 online
-                  ? "border-emerald-400/30 bg-emerald-500/10 text-emerald-300"
-                  : "border-rose-400/30 bg-rose-500/10 text-rose-300"
+                  ? "border-approve-border bg-approve-soft text-approve"
+                  : "border-reject-border bg-reject-soft text-reject"
               }`}
             >
-              <span
-                className={`h-1.5 w-1.5 rounded-full ${online ? "bg-emerald-400" : "bg-rose-400"}`}
-              />
+              <span className={`h-1.5 w-1.5 rounded-chip ${online ? "bg-approve" : "bg-reject"}`} />
               {online ? "Online" : "Offline"}
             </span>
           </div>
-          <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
+          <p className="mt-1.5 text-[12px] leading-[1.5] text-graphite">
             {online
               ? `Register ${registerId} is verified with ${entryCount} recorded ${
                   entryCount === 1 ? "entry" : "entries"
@@ -50,13 +48,13 @@ export default function RegisterToggle({
           aria-checked={online}
           aria-label="Toggle exception register online status"
           onClick={() => onChange(!online)}
-          className={`relative mt-0.5 inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-400/50 ${
-            online ? "border-indigo-400/40 bg-indigo-500" : "border-white/10 bg-slate-700"
+          className={`relative mt-0.5 inline-flex h-6 w-11 shrink-0 items-center rounded-card border transition-colors focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2 focus:ring-offset-paper ${
+            online ? "border-ink bg-ink" : "border-mist bg-fog"
           }`}
         >
           <span
-            className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${
-              online ? "translate-x-6" : "translate-x-1"
+            className={`inline-block h-4 w-4 transform rounded-chip transition-transform ${
+              online ? "translate-x-6 bg-paper" : "translate-x-1 bg-steel"
             }`}
           />
         </button>

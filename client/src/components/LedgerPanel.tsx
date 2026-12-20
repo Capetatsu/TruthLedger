@@ -10,91 +10,93 @@ const COLUMNS: Array<{
   key: ColumnKey;
   title: string;
   subtitle: string;
+  chip: string;
   dot: string;
-  count: string;
   empty: string;
 }> = [
   {
     key: "verified",
     title: "Verified",
     subtitle: "Policy, transaction and register records",
-    dot: "bg-emerald-400",
-    count: "border-emerald-400/25 bg-emerald-500/10 text-emerald-300",
+    chip: "border-approve-border bg-approve-soft text-approve",
+    dot: "bg-approve",
     empty: "No verified facts.",
   },
   {
     key: "claimed",
     title: "Claimed",
     subtitle: "Extracted from the customer message",
-    dot: "bg-amber-400",
-    count: "border-amber-400/25 bg-amber-500/10 text-amber-300",
+    chip: "border-request-border bg-request-soft text-request",
+    dot: "bg-request",
     empty: "No customer claims extracted.",
   },
   {
     key: "missing",
     title: "Missing",
     subtitle: "Needed but unavailable for verification",
-    dot: "bg-rose-400",
-    count: "border-rose-400/25 bg-rose-500/10 text-rose-300",
+    chip: "border-reject-border bg-reject-soft text-reject",
+    dot: "bg-reject",
     empty: "Nothing missing.",
   },
 ];
 
 function FactCard({ fact }: { fact: Fact }) {
   return (
-    <li className="px-3.5 py-3">
+    <li className="px-4 py-3">
       <div className="flex items-start justify-between gap-2">
-        <span className="text-xs font-medium leading-snug text-slate-200">{fact.label}</span>
+        <span className="text-[12px] font-medium leading-[1.5] text-ink">{fact.label}</span>
         {fact.evidenceId && (
-          <span className="shrink-0 rounded border border-white/10 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] leading-none text-slate-400">
+          <span className="shrink-0 rounded-chip border border-mist bg-fog px-1.5 py-0.5 font-mono text-[10px] leading-none text-graphite">
             {fact.evidenceId}
           </span>
         )}
       </div>
-      <p className="mt-1.5 text-[11px] leading-relaxed text-slate-400">{fact.statement}</p>
+      <p className="mt-1 text-[12px] leading-[1.5] text-graphite">{fact.statement}</p>
     </li>
   );
 }
 
 export default function LedgerPanel({ ledger }: LedgerPanelProps) {
   return (
-    <section className="rounded-2xl border border-white/10 bg-slate-900/60 p-5 shadow-lg backdrop-blur">
+    <section className="rounded-card border border-mist bg-paper p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="text-sm font-semibold text-slate-200">Evidence ledger</h3>
-        <p className="text-xs text-slate-500">Every fact is tagged. Only Verified is read by the rules engine.</p>
+        <h3 className="text-[16px] font-semibold leading-[1.5] text-ink">Evidence ledger</h3>
+        <p className="text-[12px] leading-[1.5] text-graphite">
+          Every fact is tagged. Only Verified is read by the rules engine.
+        </p>
       </div>
 
-      <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
+      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
         {COLUMNS.map((column) => {
           const facts = ledger[column.key];
           return (
             <div
               key={column.key}
-              className="flex min-h-[140px] flex-col overflow-hidden rounded-xl border border-white/10 bg-slate-950/50"
+              className="flex min-h-[140px] flex-col overflow-hidden rounded-card border border-mist bg-paper"
             >
-              <div className="border-b border-white/10 px-3.5 py-3">
+              <div className="border-b border-mist bg-fog px-4 py-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-200">
-                    <span className={`h-2 w-2 rounded-full ${column.dot}`} />
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-chip border px-2 py-0.5 text-[12px] font-semibold leading-[1.5] ${column.chip}`}
+                  >
+                    <span className={`h-1.5 w-1.5 rounded-chip ${column.dot}`} />
                     {column.title}
                   </span>
-                  <span
-                    className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${column.count}`}
-                  >
+                  <span className="rounded-chip border border-mist bg-paper px-1.5 py-0.5 font-mono text-[10px] leading-none text-pewter">
                     {facts.length}
                   </span>
                 </div>
-                <p className="mt-1 text-[10px] leading-snug text-slate-500">{column.subtitle}</p>
+                <p className="mt-1.5 text-[11px] leading-[1.5] text-graphite">{column.subtitle}</p>
               </div>
 
               {facts.length > 0 ? (
-                <ul className="divide-y divide-white/5">
+                <ul className="divide-y divide-mist">
                   {facts.map((fact) => (
                     <FactCard key={`${column.key}-${fact.id}`} fact={fact} />
                   ))}
                 </ul>
               ) : (
-                <div className="flex flex-1 items-center justify-center px-4 py-5 text-center text-[11px] text-slate-600">
+                <div className="flex flex-1 items-center justify-center px-4 py-6 text-center text-[12px] leading-[1.5] text-steel">
                   {column.empty}
                 </div>
               )}

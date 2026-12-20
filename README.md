@@ -53,6 +53,23 @@ Optional environment variables:
 
 ---
 
+## Deploy on Render
+
+The repository ships a Render Blueprint (`render.yaml`) that builds the Vite client and starts the Express server, which serves both the UI and the API from one service.
+
+1. Push this repository to GitHub.
+2. Open the Deploy to Render link:
+
+   **[Deploy to Render](https://render.com/deploy?repo=https://github.com/Capetatsu/TruthLedger)**
+
+   Or in the Render Dashboard choose **New → Blueprint** and select the `Capetatsu/TruthLedger` repository.
+3. Review the Blueprint and click **Apply**. Leave `ANTHROPIC_API_KEY` blank to use the offline heuristic extractor, or paste a key to enable Claude claim extraction.
+4. Render builds with `npm ci --include=dev && npm run build` and starts with `npm start`; the health check is `/api/health`.
+
+The landing page is served at `/` and the workbench at `/app`. A Blueprint deploy uses the `free` plan by default, so the service spins down after inactivity and takes a few seconds to wake on the next request. Every subsequent push to `main` redeploys automatically.
+
+---
+
 ## Architecture
 
 ```

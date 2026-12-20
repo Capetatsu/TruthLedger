@@ -4,38 +4,38 @@ interface DecisionCardProps {
   response: DecideResponse;
 }
 
-const META: Record<
-  Decision,
-  { title: string; badge: string; iconWrap: string; accent: string }
-> = {
+const META: Record<Decision, { title: string; chip: string; strip: string }> = {
   approve: {
     title: "Refund approved",
-    badge: "border-emerald-400/30 bg-emerald-500/10 text-emerald-300",
-    iconWrap: "border-emerald-400/30 bg-emerald-500/10 text-emerald-300",
-    accent: "from-emerald-500/10",
+    chip: "border-approve-border bg-approve-soft text-approve",
+    strip: "bg-approve",
   },
   reject: {
     title: "Refund rejected",
-    badge: "border-rose-400/30 bg-rose-500/10 text-rose-300",
-    iconWrap: "border-rose-400/30 bg-rose-500/10 text-rose-300",
-    accent: "from-rose-500/10",
+    chip: "border-reject-border bg-reject-soft text-reject",
+    strip: "bg-reject",
   },
   request_info: {
     title: "Information requested",
-    badge: "border-amber-400/30 bg-amber-500/10 text-amber-300",
-    iconWrap: "border-amber-400/30 bg-amber-500/10 text-amber-300",
-    accent: "from-amber-500/10",
+    chip: "border-request-border bg-request-soft text-request",
+    strip: "bg-request",
   },
   escalate: {
     title: "Escalated to reviewer",
-    badge: "border-violet-400/30 bg-violet-500/10 text-violet-300",
-    iconWrap: "border-violet-400/30 bg-violet-500/10 text-violet-300",
-    accent: "from-violet-500/10",
+    chip: "border-escalate-border bg-escalate-soft text-escalate",
+    strip: "bg-escalate",
   },
 };
 
-function DecisionIcon({ decision }: { decision: Decision }) {
-  const common = { className: "h-6 w-6", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, "aria-hidden": true } as const;
+function DecisionIcon({ decision, className = "h-4 w-4" }: { decision: Decision; className?: string }) {
+  const common = {
+    className,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 2,
+    "aria-hidden": true,
+  } as const;
   if (decision === "approve") {
     return (
       <svg {...common}>
@@ -92,136 +92,128 @@ export default function DecisionCard({ response }: DecisionCardProps) {
   const actions = response.simulatedActions ?? [];
 
   return (
-    <section className="relative overflow-hidden rounded-2xl border border-white/10 bg-slate-900/70 shadow-xl backdrop-blur">
-      <div
-        className={`pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b ${meta.accent} to-transparent`}
-      />
+    <section className="overflow-hidden rounded-card border border-mist bg-paper">
+      <div className={`h-1.5 w-full ${meta.strip}`} aria-hidden="true" />
 
-      <div className="relative p-5 sm:p-6">
+      <div className="p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex items-start gap-4">
-            <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border ${meta.iconWrap}`}>
-              <DecisionIcon decision={response.decision} />
-            </div>
-            <div>
-              <div className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
-                Decision
-              </div>
-              <h2 className="mt-0.5 text-2xl font-semibold tracking-tight text-white">
-                {meta.title}
-              </h2>
-              <div className="mt-2 flex flex-wrap items-center gap-2">
-                <span
-                  className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${meta.badge}`}
-                >
-                  {response.decision.replace("_", " ")}
-                </span>
-                <span className="font-mono text-xs text-slate-400">{response.caseId}</span>
-              </div>
+          <div className="min-w-0">
+            <div className="text-[12px] font-medium leading-[1.5] text-pewter">Decision</div>
+            <h2 className="mt-1 text-[24px] font-semibold leading-[1.33] tracking-[-0.01em] text-ink sm:text-[28px]">
+              {meta.title}
+            </h2>
+            <div className="mt-2.5 flex flex-wrap items-center gap-2">
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-chip border px-2 py-0.5 text-[11px] font-semibold leading-[1.5] capitalize ${meta.chip}`}
+              >
+                <DecisionIcon decision={response.decision} className="h-3.5 w-3.5" />
+                {response.decision.replace("_", " ")}
+              </span>
+              <span className="inline-flex items-center rounded-chip border border-mist bg-fog px-2 py-0.5 font-mono text-[11px] font-medium leading-[1.5] text-graphite">
+                {response.caseId}
+              </span>
             </div>
           </div>
 
-          <div className="rounded-lg border border-white/10 bg-slate-950/60 px-3 py-2 text-right">
-            <div className="text-[10px] font-semibold uppercase tracking-widest text-slate-500">
-              Reason code
-            </div>
-            <div className="mt-0.5 font-mono text-xs font-medium text-slate-200">
+          <div className="rounded-chip border border-mist bg-fog px-3 py-2 text-right">
+            <div className="text-[11px] font-medium leading-[1.5] text-pewter">Reason code</div>
+            <div className="mt-0.5 font-mono text-[12px] font-medium leading-[1.5] text-ink">
               {response.reasonCode}
             </div>
           </div>
         </div>
 
         {response.flaggedInconsistency && (
-          <div className="mt-5 flex items-start gap-3 rounded-xl border border-amber-400/30 bg-amber-500/10 px-4 py-3">
-            <svg className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9.303 3.376c.866 1.5-.217 3.374-1.948 3.374H4.697c-1.73 0-2.814-1.874-1.948-3.374L10.051 3.378c.866-1.5 3.032-1.5 3.898 0l7.354 12.748ZM12 15.75h.007v.008H12v-.008Z" />
-            </svg>
-            <div>
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-300">
-                Flagged inconsistency
-              </div>
-              <p className="mt-0.5 text-sm text-amber-100/90">{response.flaggedInconsistency}</p>
-            </div>
+          <div className="mt-6 flex flex-col gap-2 rounded-card border border-mist bg-fog px-4 py-3 sm:flex-row sm:items-start sm:gap-3">
+            <span className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-chip border border-request-border bg-request-soft px-2 py-0.5 text-[11px] font-semibold leading-[1.5] text-request">
+              <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9.303 3.376c.866 1.5-.217 3.374-1.948 3.374H4.697c-1.73 0-2.814-1.874-1.948-3.374L10.051 3.378c.866-1.5 3.032-1.5 3.898 0l7.354 12.748ZM12 15.75h.007v.008H12v-.008Z" />
+              </svg>
+              Flagged inconsistency
+            </span>
+            <p className="text-[13px] leading-[1.5] text-ink sm:pt-0.5">
+              {response.flaggedInconsistency}
+            </p>
           </div>
         )}
 
-        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
           <div>
-            <div className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
-              Evidence IDs
-            </div>
+            <div className="text-[12px] font-medium leading-[1.5] text-pewter">Evidence IDs</div>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {response.evidenceIds.length > 0 ? (
                 response.evidenceIds.map((id) => (
                   <span
                     key={id}
-                    className="inline-flex items-center rounded-md border border-white/10 bg-slate-950/70 px-2 py-1 font-mono text-[11px] text-slate-200"
+                    className="inline-flex items-center rounded-chip border border-mist bg-fog px-2.5 py-1 font-mono text-[11px] leading-none text-ink"
                   >
                     {id}
                   </span>
                 ))
               ) : (
-                <span className="text-xs text-slate-500">No evidence cited.</span>
+                <span className="text-[12px] leading-[1.5] text-steel">No evidence cited.</span>
               )}
             </div>
           </div>
 
           <div>
-            <div className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
-              Missing fields
-            </div>
+            <div className="text-[12px] font-medium leading-[1.5] text-pewter">Missing fields</div>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {response.missingFields.length > 0 ? (
                 response.missingFields.map((field) => (
                   <span
                     key={field}
-                    className="inline-flex items-center rounded-md border border-amber-400/25 bg-amber-500/10 px-2 py-1 font-mono text-[11px] text-amber-200"
+                    className="inline-flex items-center rounded-chip border border-mist bg-fog px-2.5 py-1 font-mono text-[11px] leading-none text-ink"
                   >
                     {field}
                   </span>
                 ))
               ) : (
-                <span className="text-xs text-slate-500">None.</span>
+                <span className="text-[12px] leading-[1.5] text-steel">None.</span>
               )}
             </div>
           </div>
         </div>
 
         {actions.length > 0 && (
-          <div className="mt-6 border-t border-white/10 pt-5">
+          <div className="mt-6 border-t border-mist pt-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
-                Simulate every action
-              </h3>
-              <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-slate-400">
+              <h3 className="text-[14px] font-semibold leading-[1.5] text-ink">Actions log</h3>
+              <span className="rounded-chip border border-mist bg-fog px-2 py-0.5 text-[11px] font-medium leading-[1.5] text-graphite">
                 Simulated · no real side effects
               </span>
             </div>
-            <div className="mt-3 grid grid-cols-1 gap-2 md:grid-cols-3">
+            <ul className="mt-3 divide-y divide-mist overflow-hidden rounded-card border border-mist">
               {actions.map((action) => (
-                <div
+                <li
                   key={action.type}
-                  className="rounded-xl border border-white/10 bg-slate-950/50 p-3"
+                  className="flex flex-col gap-2 bg-paper px-4 py-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="flex items-center gap-1.5 text-xs font-medium text-slate-200">
+                  <div className="flex min-w-0 items-start gap-2.5">
+                    <span className="mt-0.5 shrink-0 text-graphite">
                       <ActionTypeIcon type={action.type} />
-                      {action.label}
                     </span>
-                    <span
-                      className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider ${
-                        action.status === "simulated"
-                          ? "bg-sky-500/15 text-sky-300"
-                          : "bg-slate-700/60 text-slate-400"
-                      }`}
-                    >
-                      {action.status}
-                    </span>
+                    <div className="min-w-0">
+                      <div className="text-[13px] font-medium leading-[1.43] text-ink">
+                        {action.label}
+                      </div>
+                      <p className="mt-0.5 text-[12px] leading-[1.5] text-graphite">
+                        {action.detail}
+                      </p>
+                    </div>
                   </div>
-                  <p className="mt-1.5 text-[11px] leading-relaxed text-slate-400">{action.detail}</p>
-                </div>
+                  <span
+                    className={`inline-flex shrink-0 self-start rounded-chip border px-2 py-0.5 text-[10px] font-semibold leading-[1.5] ${
+                      action.status === "simulated"
+                        ? "border-mist bg-fog text-graphite"
+                        : "border-mist bg-paper text-steel"
+                    }`}
+                  >
+                    {action.status}
+                  </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         )}
       </div>

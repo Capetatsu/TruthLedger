@@ -12,10 +12,17 @@ interface CaseInputProps {
 }
 
 const inputClass =
-  "w-full rounded-lg border border-white/10 bg-slate-950/80 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/20 disabled:cursor-not-allowed disabled:opacity-60";
+  "w-full rounded-card border border-mist bg-paper px-3 py-2.5 text-[14px] leading-[1.43] text-ink placeholder:text-steel outline-none transition-colors focus:border-ink focus:ring-1 focus:ring-ink disabled:cursor-not-allowed disabled:bg-fog disabled:text-steel";
 
-const labelClass =
-  "mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-400";
+const labelClass = "mb-1.5 block text-[12px] font-medium leading-[1.5] text-pewter";
+
+const legendClass = "px-1 text-[12px] font-semibold leading-[1.5] text-graphite";
+
+const idChipClass =
+  "inline-flex items-center rounded-chip border border-mist bg-paper px-2 py-0.5 font-mono text-[11px] leading-[1.5] text-ink";
+
+const metaChipClass =
+  "inline-flex items-center rounded-chip border border-mist bg-paper px-2 py-0.5 font-mono text-[11px] leading-[1.5] text-graphite";
 
 const categoryLabels: Record<string, string> = {
   demo: "Demo cases",
@@ -92,18 +99,18 @@ export default function CaseInput({
         event.preventDefault();
         onSubmit();
       }}
-      className="rounded-2xl border border-white/10 bg-slate-900/70 shadow-xl backdrop-blur"
+      className="rounded-card border border-mist bg-paper"
     >
-      <div className="border-b border-white/10 px-5 py-4">
-        <h2 className="text-sm font-semibold uppercase tracking-widest text-slate-300">
+      <div className="border-b border-mist px-6 py-5">
+        <h2 className="text-[20px] font-semibold leading-[1.4] tracking-[-0.01em] text-ink">
           Case input
         </h2>
-        <p className="mt-1 text-xs text-slate-400">
+        <p className="mt-1 text-[12px] leading-[1.5] text-graphite">
           Policy + records + customer message. Only verified records will decide.
         </p>
       </div>
 
-      <div className="space-y-6 p-5">
+      <div className="space-y-6 p-6">
         {/* Sample case selector */}
         <div>
           <label className={labelClass} htmlFor="sample-case">
@@ -114,7 +121,7 @@ export default function CaseInput({
             className={`${inputClass} appearance-none bg-[length:16px] bg-[right_0.75rem_center] bg-no-repeat pr-9`}
             style={{
               backgroundImage:
-                "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
+                "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%238b8d98' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
             }}
             value={selectedKey}
             disabled={cases.length === 0}
@@ -134,7 +141,7 @@ export default function CaseInput({
             ))}
           </select>
           {selectedKey && (
-            <p className="mt-1.5 truncate font-mono text-[11px] text-slate-500">
+            <p className="mt-1.5 truncate font-mono text-[11px] leading-[1.5] text-pewter">
               cases/{selectedKey}.json
             </p>
           )}
@@ -174,10 +181,8 @@ export default function CaseInput({
         </div>
 
         {/* Policy */}
-        <fieldset className="rounded-xl border border-white/10 bg-slate-950/40 p-4">
-          <legend className="px-1 text-[11px] font-semibold uppercase tracking-wider text-indigo-300">
-            Policy data
-          </legend>
+        <fieldset className="rounded-card border border-mist bg-fog p-4">
+          <legend className={legendClass}>Policy data</legend>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-[1fr_1.3fr]">
             <div>
               <label className={labelClass} htmlFor="window-days">
@@ -198,10 +203,10 @@ export default function CaseInput({
             </div>
             <div>
               <span className={labelClass}>Exception rule</span>
-              <label className="flex h-[38px] cursor-pointer items-center gap-2.5 rounded-lg border border-white/10 bg-slate-950/80 px-3 text-sm text-slate-200">
+              <label className="flex h-[42px] cursor-pointer items-center gap-2.5 rounded-card border border-mist bg-paper px-3 text-[13px] leading-[1.43] text-ink">
                 <input
                   type="checkbox"
-                  className="h-4 w-4 rounded border-white/20 bg-slate-900 accent-indigo-500"
+                  className="h-4 w-4 accent-ink"
                   checked={value.policy?.exceptionEnabled !== false}
                   onChange={(event) => updatePolicy({ exceptionEnabled: event.target.checked })}
                 />
@@ -212,26 +217,16 @@ export default function CaseInput({
         </fieldset>
 
         {/* Transaction record */}
-        <fieldset className="rounded-xl border border-white/10 bg-slate-950/40 p-4">
-          <legend className="px-1 text-[11px] font-semibold uppercase tracking-wider text-sky-300">
-            Verified records
-          </legend>
+        <fieldset className="rounded-card border border-mist bg-fog p-4">
+          <legend className={legendClass}>Verified records</legend>
 
           {primary ? (
             <>
-              <div className="mb-4 flex flex-wrap items-center gap-2 text-xs">
-                <span className="rounded-md border border-sky-400/20 bg-sky-500/10 px-2 py-1 font-mono text-sky-300">
-                  {primary.id}
-                </span>
-                {primary.orderId && (
-                  <span className="rounded-md border border-white/10 bg-white/5 px-2 py-1 font-mono text-slate-400">
-                    {primary.orderId}
-                  </span>
-                )}
+              <div className="mb-4 flex flex-wrap items-center gap-2 text-[11px]">
+                <span className={idChipClass}>{primary.id}</span>
+                {primary.orderId && <span className={metaChipClass}>{primary.orderId}</span>}
                 {transactions.length > 1 && (
-                  <span className="rounded-md border border-violet-400/20 bg-violet-500/10 px-2 py-1 text-violet-300">
-                    {transactions.length} records for this case
-                  </span>
+                  <span className={metaChipClass}>{transactions.length} records for this case</span>
                 )}
               </div>
 
@@ -290,24 +285,22 @@ export default function CaseInput({
                 </div>
               </div>
               {transactions.length > 1 && (
-                <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
+                <p className="mt-3 text-[12px] leading-[1.5] text-graphite">
                   Additional records are preserved as-is. Edit the case JSON in{" "}
                   <span className="font-mono">cases/</span> to change them.
                 </p>
               )}
             </>
           ) : (
-            <p className="rounded-lg border border-dashed border-white/10 px-3 py-4 text-center text-xs text-slate-400">
+            <p className="rounded-card border border-dashed border-mist bg-paper px-3 py-4 text-center text-[12px] leading-[1.5] text-graphite">
               No transaction record in this case. The engine will request information.
             </p>
           )}
         </fieldset>
 
         {/* Register */}
-        <fieldset className="rounded-xl border border-white/10 bg-slate-950/40 p-4">
-          <legend className="px-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
-            Exception register
-          </legend>
+        <fieldset className="rounded-card border border-mist bg-fog p-4">
+          <legend className={legendClass}>Exception register</legend>
           <RegisterToggle
             online={registerOnline}
             registerId={registerId}
@@ -320,8 +313,8 @@ export default function CaseInput({
               {registerEntries.map((entry) => (
                 <li
                   key={entry.id}
-                  className={`rounded-lg border border-white/5 bg-white/[0.03] px-3 py-2 font-mono text-[11px] leading-relaxed ${
-                    registerOnline ? "text-slate-300" : "text-slate-500 line-through decoration-slate-600"
+                  className={`rounded-chip border border-mist bg-paper px-2.5 py-1.5 font-mono text-[11px] leading-[1.5] ${
+                    registerOnline ? "text-ink" : "text-steel line-through"
                   }`}
                 >
                   {entryLabel(entry)}
@@ -329,14 +322,14 @@ export default function CaseInput({
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-[11px] text-slate-500">
+            <p className="mt-3 text-[12px] leading-[1.5] text-graphite">
               {registerOnline
                 ? `Register ${registerId} has no recorded exceptions.`
                 : `Register ${registerId} is offline; entries cannot be verified.`}
             </p>
           )}
           {!registerOnline && registerEntries.length > 0 && (
-            <p className="mt-2 text-[11px] text-amber-300/80">
+            <p className="mt-2 text-[12px] leading-[1.5] text-graphite">
               Entries are preserved and will be usable when the register is toggled back online.
             </p>
           )}
@@ -350,12 +343,12 @@ export default function CaseInput({
           <textarea
             id="customer-message"
             rows={7}
-            className={`${inputClass} resize-y leading-relaxed`}
+            className={`${inputClass} resize-y leading-[1.5]`}
             value={value.message ?? ""}
             onChange={(event) => onChange({ ...value, message: event.target.value })}
             placeholder="Paste the customer's message..."
           />
-          <p className="mt-1.5 text-[11px] text-slate-500">
+          <p className="mt-1.5 text-[12px] leading-[1.5] text-pewter">
             Treated as untrusted text. Extracted as claims only — never as evidence.
           </p>
         </div>
@@ -363,7 +356,7 @@ export default function CaseInput({
         <button
           type="submit"
           disabled={loading}
-          className="group flex w-full items-center justify-center gap-2.5 rounded-xl bg-indigo-500 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-950/50 transition hover:bg-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-300/60 focus:ring-offset-2 focus:ring-offset-slate-900 disabled:cursor-not-allowed disabled:opacity-70"
+          className="flex w-full items-center justify-center gap-2.5 rounded-card bg-ember px-4 py-3 text-[14px] font-semibold leading-[1.43] text-paper transition-colors hover:bg-ember/90 focus:outline-none focus:ring-2 focus:ring-ember focus:ring-offset-2 focus:ring-offset-paper disabled:cursor-not-allowed disabled:opacity-60"
         >
           {loading ? (
             <>
@@ -376,14 +369,14 @@ export default function CaseInput({
           ) : (
             <>
               Run decision
-              <svg className="h-4 w-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
               </svg>
             </>
           )}
         </button>
 
-        <p className="text-center text-[11px] text-slate-500">
+        <p className="text-center text-[12px] leading-[1.5] text-pewter">
           Verified facts in → same decision out. Wording cannot move the rules engine.
         </p>
       </div>
