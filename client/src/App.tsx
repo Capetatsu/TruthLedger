@@ -26,9 +26,11 @@ export default function App() {
     window.scrollTo(0, 0);
   }, []);
 
-  return (
+  return route === "/app" ? (
+    <Workbench />
+  ) : (
     <SmoothScroll>
-      {route === "/app" ? <Workbench /> : <Landing onNavigate={navigate} />}
+      <Landing onNavigate={navigate} />
     </SmoothScroll>
   );
 }

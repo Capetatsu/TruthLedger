@@ -8,6 +8,7 @@ import {
 import CaseFileVisual from "./CaseFileVisual";
 import MobileScene from "./MobileScene";
 import Reveal from "./Reveal";
+import SmoothAnchor from "./SmoothAnchor";
 import { ArrowDown } from "./Icons";
 
 interface Step {
@@ -222,14 +223,14 @@ export default function ScrollySection() {
 
   if (reduced) {
     return (
-      <div id="case-file" className="scroll-mt-20">
+      <div id="case-file">
         <StaticSteps />
       </div>
     );
   }
 
   return (
-    <div id="case-file" className="scroll-mt-20">
+    <div id="case-file">
       <section
         ref={sectionRef}
         className="relative hidden h-[600vh] bg-casepaper md:block"
@@ -265,13 +266,13 @@ export default function ScrollySection() {
                   Six scenes, one chain. Every outcome above cites the policy, transaction, and
                   register records behind it.
                 </p>
-                <a
+                <SmoothAnchor
                   href="#stats"
                   className="mt-6 inline-flex items-center gap-2 border-b border-caseink/30 pb-1 text-[13px] font-medium leading-none text-caseink hover:border-caseink focus-visible:border-caseink"
                 >
                   Continue to the numbers
                   <ArrowDown className="h-3.5 w-3.5" />
-                </a>
+                </SmoothAnchor>
               </div>
             </div>
           </div>

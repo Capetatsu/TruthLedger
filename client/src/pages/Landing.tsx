@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useLenis } from "lenis/react";
 import {
   AnimatePresence,
   animate,
@@ -15,6 +16,7 @@ import Preloader from "../components/landing/Preloader";
 import Reveal from "../components/landing/Reveal";
 import ScrollProgress from "../components/landing/ScrollProgress";
 import ScrollySection from "../components/landing/ScrollySection";
+import SmoothAnchor from "../components/landing/SmoothAnchor";
 import { ArrowDown, ArrowRight } from "../components/landing/Icons";
 
 interface LandingProps {
@@ -96,18 +98,18 @@ function Header({ onNavigate }: LandingProps) {
         </a>
 
         <nav className="flex items-center gap-5 sm:gap-7" aria-label="Primary">
-          <a
+          <SmoothAnchor
             href="#case-file"
             className="hidden font-mono text-[10px] uppercase tracking-[0.16em] text-caseink/60 hover:text-caseink focus-visible:text-caseink sm:inline"
           >
             Case file
-          </a>
-          <a
+          </SmoothAnchor>
+          <SmoothAnchor
             href="#stats"
             className="hidden font-mono text-[10px] uppercase tracking-[0.16em] text-caseink/60 hover:text-caseink focus-visible:text-caseink sm:inline"
           >
             Numbers
-          </a>
+          </SmoothAnchor>
           <a
             href="/app"
             onClick={(event) => {
@@ -254,13 +256,13 @@ function Hero({
               <ArrowRight className="h-4 w-4" />
             </MagneticLink>
 
-            <a
+            <SmoothAnchor
               href="#case-file"
               className="group inline-flex items-center gap-2 border-b border-caseink/30 pb-1 text-[13px] font-medium leading-none text-caseink hover:border-caseink focus-visible:border-caseink"
             >
               Follow the case file
               <ArrowDown className="h-3.5 w-3.5 group-hover:translate-y-0.5" />
-            </a>
+            </SmoothAnchor>
           </motion.div>
 
           <motion.p
@@ -355,7 +357,7 @@ function CountUp({ target, reduced }: { target: number; reduced: boolean }) {
 
 function Stats({ reduced }: { reduced: boolean }) {
   return (
-    <section id="stats" className="scroll-mt-20 border-b border-hairline bg-casepaper">
+    <section id="stats" className="border-b border-hairline bg-casepaper">
       <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
         <Reveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-[620px]">
@@ -514,20 +516,48 @@ function Footer({ onNavigate }: LandingProps) {
 export default function Landing({ onNavigate }: LandingProps) {
   const { show, withIntro, reduced } = useIntro();
   const isReduced = reduced ?? false;
+  const lenis = useLenis();
+
+  const navigate = useCallback(
+    (next: "/app") => {
+      if (lenis) lenis.scrollTo(0, { immediate: true });
+      else window.scrollTo(0, 0);
+      onNavigate?.(next);
+    },
+    [lenis, onNavigate],
+  );
+
+  // Each route entry starts at the top immediately.
+  useEffect(() => {
+    if (!lenis) return;
+    lenis.scrollTo(0, { immediate: true });
+  }, [lenis]);
+
+  // Pause scrolling while the intro preloader is on screen, release when it ends.
+  useEffect(() => {
+    if (!lenis) return;
+    if (show) lenis.stop();
+    else lenis.start();
+  }, [lenis, show]);
+
+  useEffect(() => {
+    if (!lenis) return;
+    return () => lenis.start();
+  }, [lenis]);
 
   return (
     <div className="min-h-screen bg-casepaper font-sans text-caseink antialiased">
       <AnimatePresence>{show ? <Preloader /> : null}</AnimatePresence>
       <ScrollProgress />
-      <Header onNavigate={onNavigate} />
+      <Header onNavigate={navigate} />
       <main>
-        <Hero onNavigate={onNavigate} withIntro={withIntro} reduced={isReduced} />
+        <Hero onNavigate={navigate} withIntro={withIntro} reduced={isReduced} />
         <ScrollySection />
         <PersuasionMarquee />
         <Stats reduced={isReduced} />
-        <FinalCta onNavigate={onNavigate} />
+        <FinalCta onNavigate={navigate} />
       </main>
-      <Footer onNavigate={onNavigate} />
+      <Footer onNavigate={navigate} />
     </div>
   );
 }
