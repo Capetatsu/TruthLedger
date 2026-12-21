@@ -17,6 +17,14 @@ export default {
         steel: "#8b8d98",
         pewter: "#6f737b",
         graphite: "#60646c",
+        casepaper: "#f6f3ec",
+        caseink: "#15191e",
+        cardpaper: "#fffdf8",
+        hairline: "#d8d2c4",
+        stamp: "#c4271c",
+        verified: "#2f6b46",
+        claimed: "#a96a12",
+        missing: "#9b2c2c",
         approve: {
           DEFAULT: "#16794a",
           soft: "#edf7f0",
@@ -49,6 +57,7 @@ export default {
           "Roboto",
           "sans-serif",
         ],
+        display: ["Fraunces", "Georgia", "Times New Roman", "serif"],
         mono: [
           "ui-monospace",
           "SFMono-Regular",

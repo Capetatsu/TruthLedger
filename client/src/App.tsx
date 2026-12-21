@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Landing from "./pages/Landing";
 import Workbench from "./pages/Workbench";
+import SmoothScroll from "./components/SmoothScroll";
 
 type Route = "/" | "/app";
 
@@ -25,6 +26,9 @@ export default function App() {
     window.scrollTo(0, 0);
   }, []);
 
-  if (route === "/app") return <Workbench />;
-  return <Landing onNavigate={navigate} />;
+  return (
+    <SmoothScroll>
+      {route === "/app" ? <Workbench /> : <Landing onNavigate={navigate} />}
+    </SmoothScroll>
+  );
 }
