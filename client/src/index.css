@@ -83,6 +83,155 @@
   --surface-abyss-footer: #000710;
 }
 
+:root {
+  /* Case-file landing palette */
+  --case-paper: #f6f3ec;
+  --case-ink: #15191e;
+  --case-card: #fffdf8;
+  --case-hairline: #d8d2c4;
+  --case-stamp: #c4271c;
+  --case-verified: #2f6b46;
+  --case-claimed: #a96a12;
+  --case-missing: #9b2c2c;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.case-scene {
+  perspective: 1600px;
+}
+
+.case-object {
+  transform-style: preserve-3d;
+}
+
+.case-file-object {
+  will-change: transform;
+}
+
+.case-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.case-front {
+  transform-style: preserve-3d;
+}
+
+.case-back {
+  transform: rotateY(180deg);
+}
+
+.case-sheet {
+  transform-style: preserve-3d;
+  box-shadow: 0 12px 32px rgba(21, 25, 30, 0.08);
+}
+
+.case-layer {
+  transform-style: preserve-3d;
+}
+
+.case-stamp {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.persuasion-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: persuasion-marquee 36s linear infinite;
+}
+
+.persuasion-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.persuasion-bob {
+  display: inline-block;
+  animation: persuasion-bob 3.4s ease-in-out infinite;
+}
+
+.persuasion-marquee-group .persuasion-bob:nth-child(4n + 1) {
+  animation-delay: -0.5s;
+}
+
+.persuasion-marquee-group .persuasion-bob:nth-child(4n + 3) {
+  animation-delay: -1.2s;
+}
+
+.persuasion-marquee-group .persuasion-bob:nth-child(4n + 5) {
+  animation-delay: -1.9s;
+}
+
+@keyframes persuasion-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes persuasion-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(1.5deg);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .persuasion-marquee-shell:hover .persuasion-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .persuasion-marquee-track {
+    width: 100%;
+    animation: none;
+    transform: none;
+  }
+
+  .persuasion-marquee-group {
+    width: 100%;
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+  }
+
+  .persuasion-marquee-group[data-clone="true"] {
+    display: none;
+  }
+
+  .persuasion-bob {
+    animation: none;
+    transform: none;
+  }
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--case-ink);
+    outline-offset: 4px;
+  }
+}
+
 @layer base {
   html {
     color-scheme: light;

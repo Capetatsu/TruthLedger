@@ -118,6 +118,7 @@ export default function CaseInput({
           </label>
           <select
             id="sample-case"
+            data-lenis-prevent
             className={`${inputClass} appearance-none bg-[length:16px] bg-[right_0.75rem_center] bg-no-repeat pr-9`}
             style={{
               backgroundImage:
@@ -342,6 +343,7 @@ export default function CaseInput({
           </label>
           <textarea
             id="customer-message"
+            data-lenis-prevent
             rows={7}
             className={`${inputClass} resize-y leading-[1.5]`}
             value={value.message ?? ""}
